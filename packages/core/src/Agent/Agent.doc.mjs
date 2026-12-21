@@ -19,6 +19,7 @@ export const docs = {
       {className: 'solo-agent-handoff', visualProps: ['kind', 'status']},
       {className: 'solo-confidence', visualProps: ['level', 'variant']},
       {className: 'solo-voice-session', visualProps: ['state', 'size']},
+      {className: 'solo-voice-session-control', visualProps: ['tone', 'pressed']},
       {className: 'solo-live-captions', visualProps: ['size']},
     ],
     vars: [
@@ -35,11 +36,12 @@ export const docs = {
     {name: 'AgentHandoff'},
     {name: 'Confidence'},
     {name: 'VoiceSession'},
+    {name: 'VoiceSessionControl'},
     {name: 'LiveCaptions'},
   ],
   usage: {
     description:
-      'Components for AI agents that act on a person\'s behalf, not only chat. They answer the questions people have about an agent: what is it doing (AgentStatus), what will it do (AgentPlan), may it do this (AgentApproval), what did it do (AgentRunTimeline), can I go back (AgentCheckpoint), who takes over (AgentHandoff), how sure is it (Confidence), and how do I talk to it (VoiceSession, LiveCaptions). useAgentRun and useVoiceSession connect them to a real or scripted agent.',
+      'Components for AI agents that act on a person\'s behalf, not only chat. They answer the questions people have about an agent: what is it doing (AgentStatus), what will it do (AgentPlan), may it do this (AgentApproval), what did it do (AgentRunTimeline), can I go back (AgentCheckpoint), who takes over (AgentHandoff), how sure is it (Confidence), and how do I talk to it (VoiceSession, VoiceSessionControl, LiveCaptions). useAgentRun and useVoiceSession connect them to a real or scripted agent.',
     bestPractices: [
       {guidance: true, description: 'Ask for approval before anything that spends money, sends messages, deletes data or is hard to undo; show what will happen in the approval itself.'},
       {guidance: true, description: 'Show the plan before a long task starts and let people edit it; show progress against the same plan while it runs.'},

@@ -11,8 +11,6 @@
   "Unmute": "إلغاء الكتم",
   "Interrupt": "مقاطعة",
   "End": "إنهاء",
-  "Type instead": "الكتابة بدلًا من ذلك",
-  "Back to voice": "العودة إلى الصوت",
   "Tap the orb and ask for seats. Try “Two seats on Friday, close to the stage.”": "اضغط على الدائرة واطلب مقاعدك. جرّب «مقعدان يوم الجمعة قريبًا من المسرح».",
   "Message": "الرسالة",
   "Send": "إرسال",
@@ -85,5 +83,7 @@
   "Row F sounds great. Book those.": "الصف F ممتاز. احجزهما.",
   "I'm holding row F for two minutes. I just need your OK to pay.": "أحجز لك الصف F لمدة دقيقتين. أحتاج فقط إلى موافقتك على الدفع.",
   "Noted. Use the card on the side to finish the booking.": "تم. استخدم البطاقة الجانبية لإكمال الحجز.",
-  "Answering": "يجيب"
+  "Answering": "يجيب",
+  "Voice": "الصوت",
+  "Type": "الكتابة"
 }

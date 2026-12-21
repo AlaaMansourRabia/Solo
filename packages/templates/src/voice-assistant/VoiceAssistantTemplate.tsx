@@ -24,6 +24,7 @@ import {
   Confidence,
   LiveCaptions,
   VoiceSession,
+  VoiceSessionControl,
   createScriptedVoiceAdapter,
   useVoiceSession,
   type AgentApprovalStatus,
@@ -44,7 +45,6 @@ import {SegmentedControl, SegmentedControlItem} from '@solo/core/SegmentedContro
 import {SelectableCard} from '@solo/core/SelectableCard';
 import {Text} from '@solo/core/Text';
 import {TextInput} from '@solo/core/TextInput';
-import {ToggleButton} from '@solo/core/ToggleButton';
 import {useLocale} from '@solo/core/i18n';
 
 import {
@@ -251,14 +251,15 @@ const VOICE_CSS = `
 .va-logo { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-element); background: var(--color-accent); color: var(--color-on-accent); flex-shrink: 0; }
 .va-header-end { display: flex; align-items: center; gap: var(--spacing-3); flex-wrap: wrap; }
 .va-body { display: flex; flex: 1; min-height: 0; }
-.va-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-6); padding: var(--spacing-8) var(--spacing-6); overflow: auto;
-  background: radial-gradient(ellipse at 50% 38%, var(--color-accent-muted), transparent 62%); }
-.va-event { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-2) var(--spacing-4); }
-.va-event span { display: inline-flex; align-items: center; gap: var(--spacing-1-5); }
-.va-captions { width: 100%; max-width: 640px; min-height: 132px; }
-.va-hint { max-width: 420px; text-align: center; }
-.va-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-2); }
-.va-typing { display: flex; gap: var(--spacing-2); align-items: flex-end; width: 100%; max-width: 640px; }
+.va-stage { flex: 1; min-width: 0; background: var(--color-background-surface); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: var(--spacing-5); padding: var(--spacing-5) var(--spacing-6) var(--spacing-6); overflow: auto; }
+.va-event { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--spacing-1) var(--spacing-3); padding: var(--spacing-1) var(--spacing-3); border-radius: var(--radius-full); background: var(--color-background-muted); }
+.va-event span { display: inline-flex; align-items: center; gap: var(--spacing-1); }
+.va-center { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-5); min-height: 0; }
+.va-captions { width: 100%; max-width: 560px; min-height: 112px; text-align: center; }
+.va-captions * { text-align: center; }
+.va-hint { max-width: 380px; text-align: center; }
+.va-dock { display: flex; justify-content: center; align-items: flex-start; gap: var(--spacing-6); }
+.va-typing { display: flex; gap: var(--spacing-2); align-items: flex-end; width: 100%; max-width: 560px; }
 .va-typing > :first-child { flex: 1; min-width: 0; }
 .va-panel { width: 400px; flex-shrink: 0; overflow: auto; border-inline-start: 1px solid var(--color-border); background: var(--color-background-surface); padding: var(--spacing-5); display: flex; flex-direction: column; gap: var(--spacing-5); }
 .va-panel-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--spacing-2); color: var(--color-text-secondary); }
@@ -273,7 +274,8 @@ const VOICE_CSS = `
 @media (prefers-reduced-motion: reduce) { .va-reveal { animation: none; } }
 @container voice (max-width: 900px) {
   .va-body { flex-direction: column; overflow: auto; }
-  .va-stage { flex: none; overflow: visible; padding: var(--spacing-6) var(--spacing-4); }
+  .va-stage { flex: none; overflow: visible; padding: var(--spacing-4) var(--spacing-4) var(--spacing-5); }
+  .va-dock { gap: var(--spacing-4); }
   .va-panel { width: auto; overflow: visible; border-inline-start: none; border-block-start: 1px solid var(--color-border); }
   .va-panel-empty { display: none; }
 }
@@ -520,77 +522,62 @@ export default function VoiceAssistantTemplate() {
             </span>
           </div>
 
-          <VoiceSession
-            state={voice.state}
-            level={voice.level}
-            size={isTyping ? 'md' : 'lg'}
-            onPress={onOrbPress}
-            actions={
-              <div className="va-controls">
-                <ToggleButton
-                  label={voice.isMuted ? 'Unmute' : 'Mute'}
-                  size="sm"
-                  isPressed={voice.isMuted}
-                  onPressedChange={pressed => (pressed ? voice.mute() : voice.unmute())}
-                  isDisabled={!voice.isActive}
-                  icon={voice.isMuted ? <MicOff size={16} /> : <Mic size={16} />}
-                />
-                <Button
-                  label="Interrupt"
-                  variant="secondary"
-                  size="sm"
-                  icon={<Hand size={16} />}
-                  isDisabled={voice.state !== 'speaking'}
-                  onClick={voice.interrupt}
-                />
-                <Button
-                  label="End"
-                  variant="secondary"
-                  size="sm"
-                  icon={<PhoneOff size={16} />}
-                  isDisabled={!voice.isActive}
-                  onClick={voice.stop}
-                />
-                <ToggleButton
-                  label={isTyping ? 'Back to voice' : 'Type instead'}
-                  size="sm"
-                  isPressed={isTyping}
-                  onPressedChange={pressed => {
-                    setIsTyping(pressed);
-                    if (pressed) voice.stop();
-                  }}
-                  icon={<Keyboard size={16} />}
-                />
-              </div>
-            }
-          />
+          <div className="va-center">
+            <VoiceSession state={voice.state} level={voice.level} size={isTyping ? 'md' : 'lg'} onPress={onOrbPress} />
+            <div className="va-captions">
+              {showsHint ? (
+                <Text color="secondary" justify="center" display="block" className="va-hint mx-auto">
+                  {language === 'en'
+                    ? 'Tap the orb and ask for seats. Try “Two seats on Friday, close to the stage.”'
+                    : 'اضغط على الدائرة واطلب مقاعدك، بالعربي أو بالإنجليزي.'}
+                </Text>
+              ) : (
+                <LiveCaptions segments={captions} size="lg" maxSegments={3} />
+              )}
+            </div>
 
-          <div className="va-captions">
-            {showsHint ? (
-              <Text color="secondary" justify="center" display="block" className="va-hint mx-auto">
-                {language === 'en'
-                  ? 'Tap the orb and ask for seats. Try “Two seats on Friday, close to the stage.”'
-                  : 'اضغط على الدائرة واطلب مقاعدك، بالعربي أو بالإنجليزي.'}
-              </Text>
-            ) : (
-              <LiveCaptions segments={captions} size="lg" maxSegments={3} />
+            {isTyping && (
+              <div className="va-typing">
+                <TextInput
+                  label="Message"
+                  isLabelHidden
+                  value={draft}
+                  onChange={setDraft}
+                  onEnter={send}
+                  placeholder={stage === 'idle' ? 'Two seats on Friday, close to the stage' : 'Type a message'}
+                  hasAutoFocus
+                />
+                <IconButton label="Send" icon={<SendHorizontal size={16} className="rtl:-scale-x-100" />} onClick={send} />
+              </div>
             )}
           </div>
 
-          {isTyping && (
-            <div className="va-typing">
-              <TextInput
-                label="Message"
-                isLabelHidden
-                value={draft}
-                onChange={setDraft}
-                onEnter={send}
-                placeholder={stage === 'idle' ? 'Two seats on Friday, close to the stage' : 'Type a message'}
-                hasAutoFocus
-              />
-              <IconButton label="Send" icon={<SendHorizontal size={16} className="rtl:-scale-x-100" />} onClick={send} />
-            </div>
-          )}
+          <div className="va-dock">
+            <VoiceSessionControl
+              label={voice.isMuted ? 'Unmute' : 'Mute'}
+              icon={voice.isMuted ? <MicOff size={22} /> : <Mic size={22} />}
+              isPressed={voice.isMuted}
+              isDisabled={!voice.isActive}
+              onPress={() => (voice.isMuted ? voice.unmute() : voice.mute())}
+            />
+            <VoiceSessionControl
+              label="Interrupt"
+              icon={<Hand size={22} />}
+              isDisabled={voice.state !== 'speaking'}
+              onPress={voice.interrupt}
+            />
+            <VoiceSessionControl
+              label={isTyping ? 'Voice' : 'Type'}
+              icon={isTyping ? <Mic size={22} /> : <Keyboard size={22} />}
+              isPressed={isTyping}
+              onPress={() => {
+                const next = !isTyping;
+                setIsTyping(next);
+                if (next) voice.stop();
+              }}
+            />
+            <VoiceSessionControl label="End" icon={<PhoneOff size={22} />} tone="end" isDisabled={!voice.isActive} onPress={voice.stop} />
+          </div>
         </main>
 
         {/* Results: cards slide in as the conversation moves on */}

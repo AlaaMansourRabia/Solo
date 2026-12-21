@@ -43,6 +43,7 @@ Pick components by role, not by look: each entry says what the component is for 
   - Confidence: Shows how sure an AI is about an answer, a match or an extracted value: high, medium or low, optionally with the score and the reason behind it.
   - LiveCaptions: Live captions of a voice conversation: the latest few lines with who said each, updating in place while speech is recognised.
   - VoiceSession: The visual of a voice conversation with an assistant.
+  - VoiceSessionControl: A round control with its name underneath, for the row under a VoiceSession: Mute, Interrupt, Keyboard, End.
 
 ## Chat
 

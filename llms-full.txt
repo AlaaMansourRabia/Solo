@@ -428,7 +428,7 @@ Don't:
 
 Import: `import {Agent} from '@solo/core';`
 
-Components for AI agents that act on a person's behalf, not only chat. They answer the questions people have about an agent: what is it doing (AgentStatus), what will it do (AgentPlan), may it do this (AgentApproval), what did it do (AgentRunTimeline), can I go back (AgentCheckpoint), who takes over (AgentHandoff), how sure is it (Confidence), and how do I talk to it (VoiceSession, LiveCaptions). useAgentRun and useVoiceSession connect them to a real or scripted agent.
+Components for AI agents that act on a person's behalf, not only chat. They answer the questions people have about an agent: what is it doing (AgentStatus), what will it do (AgentPlan), may it do this (AgentApproval), what did it do (AgentRunTimeline), can I go back (AgentCheckpoint), who takes over (AgentHandoff), how sure is it (Confidence), and how do I talk to it (VoiceSession, VoiceSessionControl, LiveCaptions). useAgentRun and useVoiceSession connect them to a real or scripted agent.
 
 Do:
 - Ask for approval before anything that spends money, sends messages, deletes data or is hard to undo; show what will happen in the approval itself.
@@ -679,11 +679,34 @@ Don't:
 Props:
   - `state: 'idle' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'muted' | 'error'` — Where the conversation is.
   - `level?: number`, default 0 — Live audio level from 0 to 1 (the microphone while listening, the assistant while speaking).
-  - `size?: 'sm' | 'md' | 'lg'`, default 'md' — sm (32px) sits inline in a composer, md (96px) in a panel, lg (160px) is the hero of a full-screen voice view.
+  - `size?: 'sm' | 'md' | 'lg'`, default 'md' — Orb diameter: sm (24px) sits inline in a composer, md (72px) in a panel, lg (112px) is the hero of a full-screen voice view.
   - `label?: ReactNode` — Visible state text.
   - `isLabelHidden?: boolean`, default false — Hides the state text visually; it is still announced.
   - `onPress?: () => void` — Makes the orb a button that starts the session (idle, muted, error) or stops it.
   - `actions?: ReactNode` — Controls under the text: mute, end, switch to typing.
+
+#### VoiceSessionControl
+
+Import: `import {VoiceSessionControl} from '@solo/core';` · Part of Agent
+
+A round control with its name underneath, for the row under a VoiceSession: Mute, Interrupt, Keyboard, End. Modelled on phone call screens, so people recognise it at a glance.
+
+Do:
+- Keep the row to three or four controls, with End last and red.
+- Use isPressed for toggles so their state is visible and announced.
+- Disable controls that do nothing right now (Interrupt while nobody speaks) instead of hiding them, so the row does not jump.
+
+Don't:
+- Use it as a general icon button; use IconButton or Button.
+- Hide the label; the round shape alone does not say what it does.
+
+Props:
+  - `label: string` — Name shown under the button; also its accessible name.
+  - `icon: ReactNode` — Glyph inside the disc, about 22px.
+  - `onPress?: () => void` — Called when the control is pressed.
+  - `isPressed?: boolean` — Makes it a toggle (mute, keyboard) and fills it while on.
+  - `isDisabled?: boolean`, default false — Disables the control and dims it.
+  - `tone?: 'default' | 'end'`, default 'default' — end paints the disc in the error colour for the control that ends the conversation.
 
 ## Chat
 

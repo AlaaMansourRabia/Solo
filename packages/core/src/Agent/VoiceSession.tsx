@@ -44,14 +44,15 @@ export interface VoiceSessionProps extends BaseProps<HTMLDivElement> {
   state: VoiceSessionState;
   /**
    * Live audio level from 0 to 1: the microphone while listening, the
-   * assistant's voice while speaking. Drives the rings and bars through a
-   * CSS variable.
+   * assistant's voice while speaking. Drives the glow and the orb's swell
+   * through a CSS variable.
    * @default 0
    */
   level?: number;
   /**
-   * sm (32px) sits inline in a composer, md (96px) in a panel, lg (160px)
-   * is the hero of a full-screen voice mode.
+   * Orb diameter: sm (24px) sits inline in a composer, md (72px) in a panel,
+   * lg (112px) is the hero of a full-screen voice mode. The component
+   * reserves room around the orb for its glow, so it never overlaps the label.
    * @default 'md'
    */
   size?: VoiceSessionSize;
@@ -81,137 +82,105 @@ const STATE_KEYS: Record<VoiceSessionState, string> = {
   error: '@solo.voiceSession.state.error',
 };
 
-const SIZES: Record<VoiceSessionSize, {orb: string; glyph: number}> = {
-  sm: {orb: 'w-[32px] h-[32px]', glyph: 14},
-  md: {orb: 'w-[96px] h-[96px]', glyph: 28},
-  lg: {orb: 'w-[160px] h-[160px]', glyph: 40},
+// The stage reserves room around the orb for its glow (orb = 2/3 of the
+// stage), so nothing the orb draws ever overlaps the label below it.
+const SIZES: Record<VoiceSessionSize, {stage: string; glyph: number}> = {
+  sm: {stage: 'w-[36px] h-[36px]', glyph: 12},
+  md: {stage: 'w-[108px] h-[108px]', glyph: 22},
+  lg: {stage: 'w-[168px] h-[168px]', glyph: 30},
 };
 
 const noMotion = 'motion-reduce:[animation:none]';
 
 const styles = {
-  root: 'inline-flex flex-col items-center gap-(--spacing-2) font-(family-name:--font-family-body)',
-  rootSm: 'flex-row gap-(--spacing-1-5)',
+  root: 'inline-flex flex-col items-center gap-(--spacing-1) font-(family-name:--font-family-body)',
+  rootSm: 'flex-row gap-(--spacing-1)',
   stage: 'relative inline-flex items-center justify-center shrink-0 rounded-(--radius-full)',
   button: cn(
     'cursor-pointer border-0 p-0 bg-transparent [-webkit-tap-highlight-color:transparent]',
+    'can-hover:hover:[&_[data-voice-session-orb]]:[filter:brightness(1.04)] active:[&_[data-voice-session-orb]]:[transform:scale(0.96)]',
     focusOutlineStyles.focusVisible,
   ),
-  // Expanding rings behind the orb (listening, interrupted).
-  ring: cn(
-    'absolute inset-0 rounded-(--radius-full) border-[1.5px] border-solid border-(--color-accent) pointer-events-none',
-    '[animation:solo-voice-session-ring_1.8s_ease-out_infinite]',
-    'motion-reduce:[animation:none] motion-reduce:opacity-40 motion-reduce:[transform:scale(1.15)]',
+  // Soft glow behind the orb. Stays inside the stage at its largest.
+  glow: cn(
+    'absolute inset-0 rounded-(--radius-full) pointer-events-none',
+    '[background:radial-gradient(closest-side,var(--color-icon-blue),transparent)]',
+    'opacity-[calc(0.12_+_var(--_voice-level)*0.4)] [transform:scale(calc(0.78_+_var(--_voice-level)*0.22))]',
+    '[transition:transform_var(--duration-fast)_var(--ease-standard),opacity_var(--duration-fast)_var(--ease-standard)] motion-reduce:[transition:none]',
   ),
-  ringLevel:
-    'absolute inset-0 rounded-(--radius-full) bg-(--color-accent-muted) pointer-events-none [transform:scale(calc(1_+_var(--_voice-level)*0.45))] [transition:transform_var(--duration-fast)_var(--ease-standard)] motion-reduce:[transition:none]',
-  // The orb itself.
+  // The orb: two thirds of the stage, centred.
   orb: cn(
-    'relative inline-flex items-center justify-center w-full h-full rounded-(--radius-full) overflow-hidden',
-    '[transition:transform_var(--duration-fast)_var(--ease-standard),background-color_var(--duration-medium)_var(--ease-standard)] motion-reduce:[transition:none]',
+    'relative inline-flex items-center justify-center w-[66.667%] h-[66.667%] rounded-(--radius-full) overflow-hidden',
+    '[background:radial-gradient(circle_at_50%_28%,var(--color-background-surface)_0%,var(--color-background-blue)_42%,var(--color-icon-blue)_100%)]',
+    '[box-shadow:inset_0_-6px_14px_-6px_var(--color-icon-blue),0_6px_18px_-10px_var(--color-icon-blue)]',
+    'text-(--color-text-blue)',
+    '[transition:transform_var(--duration-medium)_var(--ease-standard),filter_var(--duration-medium)_var(--ease-standard),opacity_var(--duration-medium)_var(--ease-standard)] motion-reduce:[transition:none]',
   ),
-  orbIdle: 'bg-(--color-background-muted) text-(--color-accent) border border-solid border-(--color-border)',
-  orbActive:
-    'bg-(--color-accent) text-(--color-on-accent) shadow-(--shadow-med) [transform:scale(calc(1_+_var(--_voice-level)*0.1))]',
-  orbThinking: 'bg-(--color-accent-muted) text-(--color-accent)',
-  orbInterrupted: cn('bg-(--color-accent) text-(--color-on-accent)', '[animation:solo-voice-session-shrink_0.5s_var(--ease-standard)_1]', noMotion),
-  orbMuted: 'bg-(--color-background-muted) text-(--color-icon-secondary) border border-dashed border-(--color-border-emphasized)',
-  orbError: 'bg-(--color-error-muted) text-(--color-error) [box-shadow:0_0_0_2px_var(--color-error)]',
-  // Thinking: a slow rotating arc.
-  spinner: cn(
-    'absolute inset-[6%] rounded-(--radius-full) pointer-events-none',
-    '[background:conic-gradient(from_0deg,transparent_0deg,var(--color-accent)_300deg,transparent_360deg)]',
-    '[mask:radial-gradient(farthest-side,transparent_calc(100%_-_3px),currentColor_calc(100%_-_2px))]',
-    '[animation:solo-voice-session-spin_1.6s_linear_infinite]',
+  // Inner cloud that drifts slowly; speeds up while thinking.
+  swirl: cn(
+    'absolute inset-[-25%] rounded-(--radius-full) pointer-events-none opacity-70',
+    '[background:conic-gradient(from_90deg,transparent,var(--color-background-surface)_25%,transparent_45%,var(--color-background-blue)_70%,transparent)]',
+    '[filter:blur(6px)] [animation:solo-voice-session-spin_9s_linear_infinite]',
     noMotion,
   ),
-  // Speaking: equaliser bars.
-  bars: 'relative inline-flex items-center justify-center gap-[8%] w-[46%] h-[42%]',
-  bar: cn(
-    'flex-1 rounded-(--radius-full) bg-current origin-center',
-    'h-[calc(30%_+_var(--_voice-level)*70%)] [transition:height_var(--duration-fast)_var(--ease-standard)]',
-    '[animation:solo-voice-session-bar_0.9s_ease-in-out_infinite]',
-    'motion-reduce:[animation:none] motion-reduce:[transition:none]',
-  ),
+  swirlFast: '[animation-duration:2.4s]',
+  idle: '',
+  listening: cn('[animation:solo-voice-session-breathe_3.2s_ease-in-out_infinite]', noMotion),
+  thinking: '[transform:scale(0.92)]',
+  speaking: '[transform:scale(calc(0.96_+_var(--_voice-level)*0.12))]',
+  interrupted: cn('[animation:solo-voice-session-shrink_0.5s_var(--ease-standard)_1]', noMotion),
+  muted: '[filter:grayscale(1)] opacity-55',
+  error: '[filter:grayscale(1)] opacity-40',
   glyph: 'relative shrink-0',
-  label: cn(
-    'text-(length:--text-body-size) leading-(--text-body-leading) font-(number:--font-weight-medium)',
-    'text-(--color-text-primary) text-center',
+  // Corner badge (Apple style) for muted and error.
+  badge: cn(
+    'absolute bottom-[12%] end-[12%] inline-flex items-center justify-center rounded-(--radius-full)',
+    'w-[30%] h-[30%] min-w-[14px] min-h-[14px] [box-shadow:0_0_0_2px_var(--color-background-body)]',
   ),
-  labelSecondary: 'text-(--color-text-secondary)',
+  badgeMuted: 'bg-(--color-text-primary) text-(--color-background-body)',
+  badgeError: 'bg-(--color-error) text-(--color-on-error)',
+  label: cn(
+    'text-(length:--text-supporting-size) leading-(--text-supporting-leading) font-(number:--font-weight-medium)',
+    'text-(--color-text-secondary) text-center',
+  ),
   labelError: 'text-(--color-error)',
-  actions: 'flex items-center justify-center gap-(--spacing-2)',
+  actions: 'flex items-start justify-center gap-(--spacing-4) mbs-(--spacing-3)',
 } as const;
 
 function MicGlyph({size, isSlashed = false}: {size: number; isSlashed?: boolean}) {
   return (
-    <svg className={styles.glyph} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={styles.glyph} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="9" y="3" width="6" height="11" rx="3" />
       <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
-      {isSlashed && <path d="M4 4l16 16" strokeWidth={2.2} />}
+      {isSlashed && <path d="M4 4l16 16" strokeWidth={2.4} />}
     </svg>
   );
 }
 
 function ErrorGlyph({size}: {size: number}) {
   return (
-    <svg className={styles.glyph} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-      <path d="M12 7v6M12 16.5v.5" />
-      <circle cx="12" cy="12" r="9" />
+    <svg className={styles.glyph} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" aria-hidden="true">
+      <path d="M12 6v8M12 18.5v.5" />
     </svg>
   );
 }
-
-function OrbContent({state, glyph}: {state: VoiceSessionState; glyph: number}) {
-  switch (state) {
-    case 'speaking':
-      return (
-        <span className={styles.bars}>
-          {[0, 1, 2, 3].map(i => (
-            <span key={i} className={styles.bar} style={{animationDelay: `${[0, 0.25, 0.1, 0.35][i]}s`}} />
-          ))}
-        </span>
-      );
-    case 'thinking':
-      return (
-        <>
-          <span className={styles.spinner} />
-          <MicGlyph size={glyph} />
-        </>
-      );
-    case 'muted':
-      return <MicGlyph size={glyph} isSlashed />;
-    case 'error':
-      return <ErrorGlyph size={glyph} />;
-    default:
-      return <MicGlyph size={glyph} />;
-  }
-}
-
-const ORB_STYLE: Record<VoiceSessionState, string> = {
-  idle: styles.orbIdle,
-  listening: styles.orbActive,
-  thinking: styles.orbThinking,
-  speaking: styles.orbActive,
-  interrupted: styles.orbInterrupted,
-  muted: styles.orbMuted,
-  error: styles.orbError,
-};
 
 /**
  * The visual of a voice conversation: an orb that shows whether the
  * assistant is listening, thinking or speaking, follows the live audio level,
  * and announces each state change.
  *
- * Every state has its own shape (rings, spinning arc, equaliser bars,
- * slashed microphone, error mark), so it never relies on colour alone. With
- * reduced motion the shapes stay and the movement stops.
+ * Every state looks different (breathing, a fast swirl, swelling with the
+ * voice, a slashed-microphone or error badge) and the state text is always
+ * announced, so it never relies on colour alone. With reduced motion the
+ * badges and text stay and the movement stops.
  *
  * @agentGuidance
  * The visual of a voice conversation with an assistant. One orb shows whether
  * it is listening, thinking or speaking, follows the live audio level, and
- * announces each change. Every state has its own shape, so it never relies on
- * colour alone; with reduced motion the shapes stay and the movement stops.
+ * announces each change. Muted and error carry a badge and every state has
+ * its own text, so it never relies on colour alone; with reduced motion the
+ * movement stops.
  * Drive it with useVoiceSession, and pair it with LiveCaptions so people can
  * read what was heard.
  *
@@ -243,22 +212,23 @@ export function VoiceSession({
   const t = useTranslator();
   const text = label ?? t(STATE_KEYS[state]);
   const clamped = Math.min(1, Math.max(0, Number.isFinite(level) ? level : 0));
-  const {orb, glyph} = SIZES[size];
-  const showsRings = state === 'listening' || state === 'interrupted';
+  const {stage, glyph} = SIZES[size];
   const isStartable = state === 'idle' || state === 'muted' || state === 'error';
+  const badgeSize = Math.max(8, Math.round(glyph * 0.55));
 
   const stageContent = (
     <>
-      {state === 'listening' && <span className={styles.ringLevel} aria-hidden="true" />}
-      {showsRings && (
-        <>
-          <span className={styles.ring} aria-hidden="true" />
-          <span className={styles.ring} style={{animationDelay: '0.9s'}} aria-hidden="true" />
-        </>
-      )}
-      <span className={cn(styles.orb, ORB_STYLE[state])} aria-hidden="true" data-voice-session-orb="">
-        <OrbContent state={state} glyph={glyph} />
+      {(state === 'listening' || state === 'speaking') && <span className={styles.glow} aria-hidden="true" />}
+      <span className={cn(styles.orb, styles[state])} aria-hidden="true" data-voice-session-orb="">
+        <span className={cn(styles.swirl, state === 'thinking' && styles.swirlFast)} />
+        {/* A start affordance only when the orb is a button and nothing is happening. */}
+        {onPress && state === 'idle' && size !== 'sm' && <MicGlyph size={glyph} />}
       </span>
+      {(state === 'muted' || state === 'error') && (
+        <span className={cn(styles.badge, state === 'muted' ? styles.badgeMuted : styles.badgeError)} aria-hidden="true">
+          {state === 'muted' ? <MicGlyph size={badgeSize} isSlashed /> : <ErrorGlyph size={badgeSize} />}
+        </span>
+      )}
     </>
   );
 
@@ -277,15 +247,15 @@ export function VoiceSession({
       {onPress ? (
         <button
           type="button"
-          className={cn(styles.stage, styles.button, orb)}
+          className={cn(styles.stage, styles.button, stage)}
           aria-label={t(isStartable ? '@solo.voiceSession.start' : '@solo.voiceSession.stop')}
           onClick={onPress}>
           {stageContent}
         </button>
       ) : (
-        <span className={cn(styles.stage, orb)}>{stageContent}</span>
+        <span className={cn(styles.stage, stage)}>{stageContent}</span>
       )}
-      <span role="status" aria-live="polite" className={isLabelHidden ? undefined : cn(styles.label, state === 'error' ? styles.labelError : state === 'idle' || state === 'muted' ? styles.labelSecondary : undefined)}>
+      <span role="status" aria-live="polite" className={isLabelHidden ? undefined : cn(styles.label, state === 'error' && styles.labelError)}>
         {isLabelHidden ? <VisuallyHidden>{text}</VisuallyHidden> : text}
       </span>
       {actions != null && <div className={styles.actions}>{actions}</div>}

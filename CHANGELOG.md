@@ -27,8 +27,11 @@ not only chat. New **Agent** category in the sidebar and the overview.
 - **AgentHandoff** — the task moves to a person or another agent, with the
   summary they receive.
 - **Confidence** — high / medium / low (and a score), with "Why?".
-- **VoiceSession** — the voice conversation visual: listening, thinking,
-  speaking, interrupted, muted, error; driven by the live audio level.
+- **VoiceSession** — a soft gradient orb for voice conversations: breathes
+  while listening, swirls while thinking, swells with the voice while
+  speaking; badges for muted and error. Its glow stays inside its own box.
+- **VoiceSessionControl** — round call-screen control with its name
+  underneath (Mute, Interrupt, End) for the row under a VoiceSession.
 - **LiveCaptions** — live captions with speakers; mixed Arabic and English
   lines render in the right direction.
 

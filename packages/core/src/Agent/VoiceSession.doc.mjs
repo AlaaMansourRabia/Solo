@@ -1,7 +1,7 @@
 /** @type {import('@solo/docs-types').ComponentAnatomyElement[]} */
 const anatomy = [
-  {name: 'Orb', required: true, description: 'The central shape. Its fill and glyph change per state: microphone, spinning arc, equaliser bars, slashed microphone or error mark.'},
-  {name: 'Rings', required: false, description: 'Expanding rings and a level halo while listening or interrupted; they grow with the live audio level.'},
+  {name: 'Orb', required: true, description: 'A soft gradient sphere with a drifting inner swirl. It breathes while listening, swirls faster while thinking, swells with the voice while speaking, and turns grey when muted or failing. Shows a microphone only when it is a start button.'},
+  {name: 'Glow and badge', required: false, description: 'A glow that follows the live audio level while listening or speaking, kept inside the component so it never covers the text; a corner badge marks muted and error.'},
   {name: 'State text', required: true, description: 'A polite live region with the state name or a custom label. Visually hidden with isLabelHidden.'},
   {name: 'Actions', required: false, description: 'Controls under the text, such as mute or end.'},
 ];
@@ -15,8 +15,8 @@ export const docs = {
   keywords: ['voice', 'speech', 'microphone', 'orb', 'listening', 'speaking', 'assistant', 'conversation', 'audio', 'level', 'barge-in', 'interrupt', 'mute', 'voice mode'],
   props: [
     {name: 'state', type: "'idle' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'muted' | 'error'", description: 'Where the conversation is. interrupted is the short moment after the person talks over the assistant.', required: true},
-    {name: 'level', type: 'number', description: 'Live audio level from 0 to 1 (the microphone while listening, the assistant while speaking). Written to a CSS variable; rings and bars follow it.', default: '0'},
-    {name: 'size', type: "'sm' | 'md' | 'lg'", description: 'sm (32px) sits inline in a composer, md (96px) in a panel, lg (160px) is the hero of a full-screen voice view.', default: "'md'"},
+    {name: 'level', type: 'number', description: 'Live audio level from 0 to 1 (the microphone while listening, the assistant while speaking). Written to a CSS variable; the glow and the swell of the orb follow it.', default: '0'},
+    {name: 'size', type: "'sm' | 'md' | 'lg'", description: 'Orb diameter: sm (24px) sits inline in a composer, md (72px) in a panel, lg (112px) is the hero of a full-screen voice view. Room for the glow is reserved around it.', default: "'md'"},
     {name: 'label', type: 'ReactNode', description: 'Visible state text. Defaults to the translated state ("Listening", "Speaking", …).'},
     {name: 'isLabelHidden', type: 'boolean', description: 'Hides the state text visually; it is still announced.', default: 'false'},
     {name: 'onPress', type: '() => void', description: 'Makes the orb a button that starts the session (idle, muted, error) or stops it. Its accessible name follows the state.'},
@@ -43,8 +43,8 @@ export const docsAr = {
   description: 'الواجهة المرئية لمحادثة صوتية مع مساعد: كرة تُظهر هل يستمع أو يفكّر أو يتحدث.',
   propDescriptions: {
     state: 'مكان المحادثة الآن. interrupted هي اللحظة القصيرة بعد أن يتحدث الشخص فوق المساعد.',
-    level: 'مستوى الصوت المباشر من 0 إلى 1 (الميكروفون أثناء الاستماع، والمساعد أثناء التحدث). يُكتب في متغيّر CSS وتتبعه الحلقات والأشرطة.',
-    size: 'sm ‏(32px) داخل محرّر الرسائل، وmd ‏(96px) في لوحة، وlg ‏(160px) محور عرض صوتي بملء الشاشة.',
+    level: 'مستوى الصوت المباشر من 0 إلى 1 (الميكروفون أثناء الاستماع، والمساعد أثناء التحدث). يُكتب في متغيّر CSS ويتبعه التوهج وانتفاخ الكرة.',
+    size: 'قطر الكرة: sm ‏(24px) داخل محرّر الرسائل، وmd ‏(72px) في لوحة، وlg ‏(112px) محور عرض صوتي بملء الشاشة. تُحجز مساحة للتوهج حولها.',
     label: 'نص الحالة الظاهر. القيمة الافتراضية هي الحالة المترجمة ("يستمع"، "يتحدث"، …).',
     isLabelHidden: 'يخفي نص الحالة بصريًا مع بقاء الإعلان عنه.',
     onPress: 'يجعل الكرة زرًا يبدأ الجلسة (idle وmuted وerror) أو يوقفها، ويتبع اسمها القابل للوصول الحالة.',
@@ -62,8 +62,8 @@ export const docsAr = {
       {guidance: false, description: 'إخفاء نص الحالة دون إشارة مرئية أخرى؛ فالكرة وحدها يسهل إساءة فهمها.'},
     ],
     anatomy: [
-      {name: 'الكرة', required: true, description: 'الشكل المركزي. يتغير لونها ورمزها حسب الحالة: ميكروفون، أو قوس دوّار، أو أشرطة معادل صوت، أو ميكروفون مشطوب، أو علامة خطأ.'},
-      {name: 'الحلقات', required: false, description: 'حلقات تتسع وهالة للمستوى أثناء الاستماع أو المقاطعة، وتكبر مع مستوى الصوت المباشر.'},
+      {name: 'الكرة', required: true, description: 'كرة متدرجة ناعمة بدوامة داخلية تنساب ببطء. تتنفس أثناء الاستماع، وتدور أسرع أثناء التفكير، وتنتفخ مع الصوت أثناء التحدث، وتصبح رمادية عند الكتم أو الخطأ. لا تعرض ميكروفونًا إلا عندما تكون زر بدء.'},
+      {name: 'التوهج والشارة', required: false, description: 'توهج يتبع مستوى الصوت المباشر أثناء الاستماع أو التحدث، ويبقى داخل المكوّن فلا يغطي النص أبدًا؛ وشارة في الزاوية تميّز الكتم والخطأ.'},
       {name: 'نص الحالة', required: true, description: 'منطقة حيّة مهذّبة باسم الحالة أو بتسمية مخصصة، وتُخفى بصريًا مع isLabelHidden.'},
       {name: 'الإجراءات', required: false, description: 'عناصر تحكم تحت النص مثل كتم الصوت أو الإنهاء.'},
     ],
@@ -77,7 +77,7 @@ export const docsDense = {
   propDescriptions: {
     state: 'idle | listening | thinking | speaking | interrupted | muted | error.',
     level: '0–1 live audio level (CSS var).',
-    size: 'sm 32px | md 96px | lg 160px.',
+    size: 'Orb sm 24px | md 72px | lg 112px; glow room reserved.',
     label: 'State text; defaults to translated state.',
     isLabelHidden: 'Visually hide text; still announced.',
     onPress: 'Orb becomes start/stop button.',

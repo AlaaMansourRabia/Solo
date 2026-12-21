@@ -52,6 +52,8 @@ export type {
 } from './AgentHandoff';
 
 export {VoiceSession} from './VoiceSession';
+export {VoiceSessionControl} from './VoiceSessionControl';
+export type {VoiceSessionControlProps, VoiceSessionControlTone} from './VoiceSessionControl';
 export type {VoiceSessionProps, VoiceSessionState, VoiceSessionSize} from './VoiceSession';
 
 export {LiveCaptions} from './LiveCaptions';

@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useEffect, useState} from 'react';
-import {Button} from '@solo/core/Button';
-import {VoiceSession, type VoiceSessionState} from '@solo/core/Agent';
+import {HandRaisedIcon, MicrophoneIcon, PhoneXMarkIcon} from '@heroicons/react/24/outline';
+import {VoiceSession, VoiceSessionControl, type VoiceSessionState} from '@solo/core/Agent';
 
 const STATES: VoiceSessionState[] = ['idle', 'listening', 'thinking', 'speaking', 'interrupted', 'muted', 'error'];
 
@@ -63,33 +63,40 @@ export const LiveLevel: Story = {
   },
 };
 
-/** The orb as a start/stop button, with mute and end controls. */
+/** The orb as a start/stop button, with call-screen controls underneath. */
 export const WithControls: Story = {
   render: function WithControls() {
     const [state, setState] = useState<VoiceSessionState>('idle');
     const isOn = state !== 'idle';
     return (
-      <VoiceSession
-        state={state}
-        level={0.4}
-        size="lg"
-        onPress={() => setState(isOn ? 'idle' : 'listening')}
-        actions={
-          isOn ? (
-            <>
-              <Button
-                label={state === 'muted' ? 'Unmute' : 'Mute'}
-                variant="secondary"
-                size="sm"
-                onClick={() => setState(state === 'muted' ? 'listening' : 'muted')}
-              />
-              <Button label="End" variant="ghost" size="sm" onClick={() => setState('idle')} />
-            </>
-          ) : null
-        }
-      />
+      <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24}}>
+        <VoiceSession state={state} level={0.4} size="lg" onPress={() => setState(isOn ? 'idle' : 'listening')} />
+        <div style={{display: 'flex', gap: 16}}>
+          <VoiceSessionControl
+            label={state === 'muted' ? 'Unmute' : 'Mute'}
+            icon={<MicrophoneIcon style={{width: 22, height: 22}} />}
+            isPressed={state === 'muted'}
+            isDisabled={!isOn}
+            onPress={() => setState(state === 'muted' ? 'listening' : 'muted')}
+          />
+          <VoiceSessionControl label="Interrupt" icon={<HandRaisedIcon style={{width: 22, height: 22}} />} isDisabled />
+          <VoiceSessionControl label="End call" icon={<PhoneXMarkIcon style={{width: 22, height: 22}} />} tone="end" isDisabled={!isOn} onPress={() => setState('idle')} />
+        </div>
+      </div>
     );
   },
+};
+
+/** The round controls on their own: default, pressed, disabled and end. */
+export const Controls: Story = {
+  render: () => (
+    <div style={{display: 'flex', gap: 16}}>
+      <VoiceSessionControl label="Mute" icon={<MicrophoneIcon style={{width: 22, height: 22}} />} isPressed={false} />
+      <VoiceSessionControl label="Unmute" icon={<MicrophoneIcon style={{width: 22, height: 22}} />} isPressed />
+      <VoiceSessionControl label="Interrupt" icon={<HandRaisedIcon style={{width: 22, height: 22}} />} isDisabled />
+      <VoiceSessionControl label="End call" icon={<PhoneXMarkIcon style={{width: 22, height: 22}} />} tone="end" />
+    </div>
+  ),
 };
 
 /** A specific label tells people more than the state name. */

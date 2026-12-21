@@ -1,9 +1,10 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {useMemo} from 'react';
-import {Button} from '@solo/core/Button';
+import {HandRaisedIcon, MicrophoneIcon, PhoneXMarkIcon} from '@heroicons/react/24/outline';
 import {
   LiveCaptions,
   VoiceSession,
+  VoiceSessionControl,
   createScriptedVoiceAdapter,
   useVoiceSession,
   type VoiceScriptTurn,
@@ -30,28 +31,36 @@ function VoiceDemo({script, assistantLabel}: {script: VoiceScriptTurn[]; assista
   const adapter = useMemo(() => createScriptedVoiceAdapter(script), [script]);
   const voice = useVoiceSession({adapter});
   return (
-    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24, width: 480}}>
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, width: 480}}>
       <VoiceSession
         state={voice.state}
         level={voice.level}
         size="lg"
         onPress={voice.toggle}
-        actions={
-          voice.isActive ? (
-            <>
-              <Button
-                label={voice.isMuted ? 'Unmute' : 'Mute'}
-                variant="secondary"
-                size="sm"
-                onClick={voice.isMuted ? voice.unmute : voice.mute}
-              />
-              <Button label="Interrupt" variant="secondary" size="sm" onClick={voice.interrupt} isDisabled={voice.state !== 'speaking'} />
-              <Button label="End" variant="ghost" size="sm" onClick={voice.stop} />
-            </>
-          ) : null
-        }
       />
       <LiveCaptions segments={voice.segments} size="lg" assistantLabel={assistantLabel} style={{width: '100%'}} />
+      <div className="flex items-start justify-center gap-(--spacing-4)">
+        <VoiceSessionControl
+          label={voice.isMuted ? 'Unmute' : 'Mute'}
+          icon={<MicrophoneIcon className="w-[22px] h-[22px]" />}
+          isPressed={voice.isMuted}
+          isDisabled={!voice.isActive}
+          onPress={voice.isMuted ? voice.unmute : voice.mute}
+        />
+        <VoiceSessionControl
+          label="Interrupt"
+          icon={<HandRaisedIcon className="w-[22px] h-[22px]" />}
+          isDisabled={voice.state !== 'speaking'}
+          onPress={voice.interrupt}
+        />
+        <VoiceSessionControl
+          label="End call"
+          icon={<PhoneXMarkIcon className="w-[22px] h-[22px]" />}
+          tone="end"
+          isDisabled={!voice.isActive}
+          onPress={voice.stop}
+        />
+      </div>
     </div>
   );
 }
