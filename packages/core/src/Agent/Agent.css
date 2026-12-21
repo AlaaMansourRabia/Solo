@@ -1,0 +1,6 @@
+/* Agent Kit keyframes. Every animation is switched off under
+   prefers-reduced-motion by the component classes (motion-reduce:). */
+@keyframes solo-agent-thinking {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}

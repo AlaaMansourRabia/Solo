@@ -1,0 +1,14 @@
+/* VoiceSession keyframes. Every animation is switched off under
+   prefers-reduced-motion by the component classes (motion-reduce:). */
+@keyframes solo-voice-session-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes solo-voice-session-shrink {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+@keyframes solo-voice-session-breathe {
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: scale(1.03); }
+}

@@ -729,7 +729,7 @@ for (const section of sidebar) {
     if (!ok) ar('packages/docs-registry/sidebar.json', `"${item.page}": displayNameAr missing/not Arabic`);
   }
 }
-const OVERVIEW_CATEGORIES = ['Action', 'Chat', 'Container', 'Content', 'Data Visualization', 'Feedback & Status', 'Form Controls', 'Layout', 'Navigation', 'Overlay', 'Table & List', 'Utility'];
+const OVERVIEW_CATEGORIES = ['Action', 'Agent', 'Chat', 'Container', 'Content', 'Data Visualization', 'Feedback & Status', 'Form Controls', 'Layout', 'Navigation', 'Overlay', 'Table & List', 'Utility'];
 const categoriesFile = P('packages/docs-registry/categories.json');
 const categories = fs.existsSync(categoriesFile) ? JSON.parse(fs.readFileSync(categoriesFile, 'utf8')) : [];
 for (const name of OVERVIEW_CATEGORIES) {

@@ -13,6 +13,7 @@
 export type {BaseProps} from './BaseProps';
 
 // Components
+export * from './Agent';
 export * from './AppShell';
 export * from './AspectRatio';
 export * from './Avatar';
