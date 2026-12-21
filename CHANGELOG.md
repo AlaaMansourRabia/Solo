@@ -9,6 +9,49 @@ that section into the release notes.
 
 ## Unreleased
 
+Agent Kit: components and hooks for AI agents that act on a person's behalf,
+not only chat. New **Agent** category in the sidebar and the overview.
+
+### New components
+
+- **AgentStatus** — compact status of an agent or run: idle, thinking,
+  working, needs you, paused, done, failed. One mark per status.
+- **AgentPlan** and **AgentPlanStep** — the steps an agent will take, with
+  progress; editable (reorder, remove) before it runs.
+- **AgentApproval** — the agent asks permission before an action with
+  consequences: details, risk level, Allow / Deny / Edit, "always allow",
+  optional countdown, and a compact outcome once decided.
+- **AgentRunTimeline** — what a background run did, step by step, with
+  expandable details; works outside a chat.
+- **AgentCheckpoint** — a restore point with Restore.
+- **AgentHandoff** — the task moves to a person or another agent, with the
+  summary they receive.
+- **Confidence** — high / medium / low (and a score), with "Why?".
+- **VoiceSession** — the voice conversation visual: listening, thinking,
+  speaking, interrupted, muted, error; driven by the live audio level.
+- **LiveCaptions** — live captions with speakers; mixed Arabic and English
+  lines render in the right direction.
+
+### New hooks
+
+- **useAgentRun** — state for a real or scripted agent run: steps, events,
+  approvals (promise-based), checkpoints and restore.
+- **useVoiceSession** and **createScriptedVoiceAdapter** — wire a voice
+  provider to VoiceSession and LiveCaptions, or prototype with a scripted
+  conversation and no API key.
+
+### New templates (69 in total)
+
+- **Agent Workspace** — plan, run, approve, checkpoint and hand off a task
+  from a chat, with the run activity beside it.
+- **Agent Runs** — mission control for background agents: approvals queue,
+  runs table, live run detail.
+- **Voice Assistant** — book concert seats by voice, in English or mixed
+  Arabic and English.
+
+All built-in text is translated to Arabic; other locales fall back to
+English for the new strings.
+
 ## 0.2.0 — 2026-10-28
 
 Eleven new page templates, a way to keep full-screen overlays inside a frame,

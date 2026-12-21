@@ -30,6 +30,20 @@ Pick components by role, not by look: each entry says what the component is for 
   - ToggleButtonGroup: Groups toggle buttons for exclusive (single) or multi-select behavior.
 - Toolbar: Toolbar is a horizontal bar with start, center, and end areas (they mirror in right-to-left layouts).
 
+## Agent
+
+- Agent: Components for AI agents that act on a person's behalf, not only chat.
+  - AgentApproval: A card where an AI agent asks a person for permission before an action with consequences: what it will do, the facts needed to decide, how risky it is, and Allow / Deny.
+  - AgentCheckpoint: A restore point inside a chat transcript or an agent run.
+  - AgentHandoff: A card that shows an agent handing a task to a person or to another agent: who is involved, how far the handoff has got, why it happened and the summary the receiver gets.
+  - AgentPlan: The steps an AI agent intends to take, each marked pending, running, waiting for a person, done, skipped or failed, with overall progress.
+  - AgentPlanStep: One step of an AgentPlan.
+  - AgentRunTimeline: The activity history of an agent run, oldest first: messages, tool calls, steps, approvals, checkpoints, handoffs and errors on a vertical rail, each with status, time, actor and an expandable detail.
+  - AgentStatus: A compact, labelled status for an AI agent or one run of it.
+  - Confidence: Shows how sure an AI is about an answer, a match or an extracted value: high, medium or low, optionally with the score and the reason behind it.
+  - LiveCaptions: Live captions of a voice conversation: the latest few lines with who said each, updating in place while speech is recognised.
+  - VoiceSession: The visual of a voice conversation with an assistant.
+
 ## Chat
 
 - Chat: Chat is a family of composable primitives for building AI and human chat experiences.

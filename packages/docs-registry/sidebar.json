@@ -8,6 +8,12 @@
     "items": [
       {
         "type": "family",
+        "page": "Agent",
+        "displayName": "Agent",
+        "displayNameAr": "الوكيل"
+      },
+      {
+        "type": "family",
         "page": "AppShell",
         "displayName": "App Shell",
         "displayNameAr": "هيكل التطبيق"

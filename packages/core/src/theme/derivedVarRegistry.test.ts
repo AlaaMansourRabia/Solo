@@ -348,6 +348,8 @@ const VARS_WITHOUT_DERIVED_MAPPING = new Set([
   '--button-icon-only-aspect',
   '--_avatar-group-overlap',
   '--_field-status-overlap',
+  // Live audio input (0–1) written by VoiceSession's level prop, not a style.
+  '--_voice-level',
   '--_codeblock-gutter-width',
   '--_tab-indicator-bottom',
   // Hit-area outset on a ::after overlay, and whether that overlay is

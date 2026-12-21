@@ -1490,5 +1490,253 @@
   "@solo.transferListSelector.triggerLabel": {
     "defaultMessage": "تم تحديد {count, number}",
     "description": "Default summary on the closed trigger of a lab TransferListSelector, stating how many options are currently chosen. Consumers usually override this with a domain phrase (e.g. \"7 columns\")."
+  },
+  "@solo.agentStatus.idle": {
+    "defaultMessage": "خامل",
+    "description": "Visible label for an agent that is not doing anything."
+  },
+  "@solo.agentStatus.thinking": {
+    "defaultMessage": "يفكّر",
+    "description": "Visible label for an agent that is reasoning before it acts."
+  },
+  "@solo.agentStatus.working": {
+    "defaultMessage": "يعمل",
+    "description": "Visible label for an agent that is carrying out a task."
+  },
+  "@solo.agentStatus.waiting": {
+    "defaultMessage": "بانتظارك",
+    "description": "Visible label for an agent that is blocked until a person responds (approval, question)."
+  },
+  "@solo.agentStatus.paused": {
+    "defaultMessage": "متوقف مؤقتًا",
+    "description": "Visible label for an agent run that a person paused."
+  },
+  "@solo.agentStatus.done": {
+    "defaultMessage": "اكتمل",
+    "description": "Visible label for an agent run that finished successfully."
+  },
+  "@solo.agentStatus.error": {
+    "defaultMessage": "فشل",
+    "description": "Visible label for an agent run that stopped with an error."
+  },
+  "@solo.confidence.high": {
+    "defaultMessage": "ثقة عالية",
+    "description": "Label for an AI answer the model is highly confident about."
+  },
+  "@solo.confidence.medium": {
+    "defaultMessage": "ثقة متوسطة",
+    "description": "Label for an AI answer with medium confidence."
+  },
+  "@solo.confidence.low": {
+    "defaultMessage": "ثقة منخفضة",
+    "description": "Label for an AI answer with low confidence; the person should verify it."
+  },
+  "@solo.confidence.value": {
+    "defaultMessage": "{value, number, percent}",
+    "description": "Confidence as a percentage, e.g. \"82%\". value is between 0 and 1."
+  },
+  "@solo.confidence.why": {
+    "defaultMessage": "لماذا؟",
+    "description": "Button that reveals the reason behind a confidence level."
+  },
+  "@solo.agentPlan.title": {
+    "defaultMessage": "الخطة",
+    "description": "Default heading of an agent plan."
+  },
+  "@solo.agentPlan.progress": {
+    "defaultMessage": "اكتملت {done, number} من {total, number} خطوات",
+    "description": "Plan progress summary."
+  },
+  "@solo.agentPlan.step.pending": {
+    "defaultMessage": "لم تبدأ",
+    "description": "Screen-reader status of a plan step that has not started."
+  },
+  "@solo.agentPlan.step.running": {
+    "defaultMessage": "قيد التنفيذ",
+    "description": "Screen-reader status of a plan step the agent is working on."
+  },
+  "@solo.agentPlan.step.waiting": {
+    "defaultMessage": "بانتظارك",
+    "description": "Status of a plan step blocked on a person (approval or input)."
+  },
+  "@solo.agentPlan.step.done": {
+    "defaultMessage": "تمّت",
+    "description": "Screen-reader status of a finished plan step."
+  },
+  "@solo.agentPlan.step.skipped": {
+    "defaultMessage": "تم تخطّيها",
+    "description": "Status of a plan step the agent or person skipped."
+  },
+  "@solo.agentPlan.step.failed": {
+    "defaultMessage": "فشلت",
+    "description": "Status of a plan step that failed."
+  },
+  "@solo.agentPlan.removeStep": {
+    "defaultMessage": "إزالة الخطوة: {title}",
+    "description": "Aria label of the button that removes a step from an editable plan."
+  },
+  "@solo.agentPlan.moveUp": {
+    "defaultMessage": "نقل لأعلى: {title}",
+    "description": "Aria label of the button that moves a plan step earlier."
+  },
+  "@solo.agentPlan.moveDown": {
+    "defaultMessage": "نقل لأسفل: {title}",
+    "description": "Aria label of the button that moves a plan step later."
+  },
+  "@solo.agentApproval.eyebrow": {
+    "defaultMessage": "موافقتك مطلوبة",
+    "description": "Small heading above an action the agent wants permission for."
+  },
+  "@solo.agentApproval.allow": {
+    "defaultMessage": "سماح",
+    "description": "Button that lets the agent perform the action."
+  },
+  "@solo.agentApproval.deny": {
+    "defaultMessage": "رفض",
+    "description": "Button that refuses the action."
+  },
+  "@solo.agentApproval.edit": {
+    "defaultMessage": "تعديل",
+    "description": "Button that opens the action for changes before allowing it."
+  },
+  "@solo.agentApproval.alwaysAllow": {
+    "defaultMessage": "السماح دائمًا بهذا الإجراء",
+    "description": "Checkbox: do not ask again for this kind of action."
+  },
+  "@solo.agentApproval.risk.low": {
+    "defaultMessage": "مخاطرة منخفضة",
+    "description": "Risk badge of an action that is easy to undo."
+  },
+  "@solo.agentApproval.risk.medium": {
+    "defaultMessage": "مخاطرة متوسطة",
+    "description": "Risk badge of an action with some consequences."
+  },
+  "@solo.agentApproval.risk.high": {
+    "defaultMessage": "مخاطرة عالية",
+    "description": "Risk badge of an action that is hard or impossible to undo (payments, deletes, sending)."
+  },
+  "@solo.agentApproval.allowed": {
+    "defaultMessage": "تم السماح",
+    "description": "Outcome after the person allowed the action."
+  },
+  "@solo.agentApproval.denied": {
+    "defaultMessage": "تم الرفض",
+    "description": "Outcome after the person denied the action."
+  },
+  "@solo.agentApproval.expired": {
+    "defaultMessage": "انتهت المهلة ولم يُنفَّذ شيء",
+    "description": "Outcome when the approval request timed out."
+  },
+  "@solo.agentApproval.expiresIn": {
+    "defaultMessage": "تنتهي خلال",
+    "description": "Label before the countdown of an approval request."
+  },
+  "@solo.agentRunTimeline.label": {
+    "defaultMessage": "نشاط التشغيل",
+    "description": "Default accessible name of an agent run timeline."
+  },
+  "@solo.agentRunTimeline.empty": {
+    "defaultMessage": "لا يوجد نشاط بعد",
+    "description": "Shown when an agent run has no events."
+  },
+  "@solo.agentRunTimeline.showDetails": {
+    "defaultMessage": "إظهار التفاصيل",
+    "description": "Button that expands an event detail."
+  },
+  "@solo.agentRunTimeline.hideDetails": {
+    "defaultMessage": "إخفاء التفاصيل",
+    "description": "Button that collapses an event detail."
+  },
+  "@solo.agentCheckpoint.label": {
+    "defaultMessage": "نقطة استعادة",
+    "description": "Default label of a restore point."
+  },
+  "@solo.agentCheckpoint.restore": {
+    "defaultMessage": "استعادة",
+    "description": "Button that restores the conversation and work to this checkpoint."
+  },
+  "@solo.agentCheckpoint.restored": {
+    "defaultMessage": "تمت الاستعادة إلى هذه النقطة",
+    "description": "Shown after restoring a checkpoint."
+  },
+  "@solo.agentHandoff.toPerson": {
+    "defaultMessage": "جارٍ التحويل إلى {name}",
+    "description": "Heading when the task moves to a person."
+  },
+  "@solo.agentHandoff.toAgent": {
+    "defaultMessage": "جارٍ التمرير إلى {name}",
+    "description": "Heading when the task moves to another agent."
+  },
+  "@solo.agentHandoff.status.requested": {
+    "defaultMessage": "مطلوب",
+    "description": "Handoff status: waiting for the receiver to accept."
+  },
+  "@solo.agentHandoff.status.connecting": {
+    "defaultMessage": "جارٍ الاتصال",
+    "description": "Handoff status: the receiver is joining."
+  },
+  "@solo.agentHandoff.status.connected": {
+    "defaultMessage": "متصل",
+    "description": "Handoff status: the receiver has taken over."
+  },
+  "@solo.agentHandoff.status.declined": {
+    "defaultMessage": "غير متاح",
+    "description": "Handoff status: the receiver declined or is unavailable."
+  },
+  "@solo.agentHandoff.summary": {
+    "defaultMessage": "ما سيراه",
+    "description": "Heading of the summary passed to the receiver."
+  },
+  "@solo.agentHandoff.cancel": {
+    "defaultMessage": "إلغاء التحويل",
+    "description": "Button that cancels a handoff in progress."
+  },
+  "@solo.voiceSession.state.idle": {
+    "defaultMessage": "جاهز",
+    "description": "Voice session state: not listening."
+  },
+  "@solo.voiceSession.state.listening": {
+    "defaultMessage": "يستمع",
+    "description": "Voice session state: the microphone is open."
+  },
+  "@solo.voiceSession.state.thinking": {
+    "defaultMessage": "يفكّر",
+    "description": "Voice session state: processing what was said."
+  },
+  "@solo.voiceSession.state.speaking": {
+    "defaultMessage": "يتحدث",
+    "description": "Voice session state: the assistant is talking."
+  },
+  "@solo.voiceSession.state.interrupted": {
+    "defaultMessage": "تمت المقاطعة، تفضّل",
+    "description": "Voice session state: the person spoke over the assistant, which stopped to listen."
+  },
+  "@solo.voiceSession.state.muted": {
+    "defaultMessage": "الميكروفون مغلق",
+    "description": "Voice session state: the microphone is muted."
+  },
+  "@solo.voiceSession.state.error": {
+    "defaultMessage": "الميكروفون غير متاح",
+    "description": "Voice session state: the microphone could not be used."
+  },
+  "@solo.voiceSession.start": {
+    "defaultMessage": "ابدأ التحدث",
+    "description": "Accessible name of the orb button when it starts a voice session."
+  },
+  "@solo.voiceSession.stop": {
+    "defaultMessage": "أوقف التحدث",
+    "description": "Accessible name of the orb button when it ends a voice session."
+  },
+  "@solo.liveCaptions.label": {
+    "defaultMessage": "الترجمة النصية المباشرة",
+    "description": "Accessible name of the live captions region."
+  },
+  "@solo.liveCaptions.you": {
+    "defaultMessage": "أنت",
+    "description": "Default speaker label for the person."
+  },
+  "@solo.liveCaptions.assistant": {
+    "defaultMessage": "المساعد",
+    "description": "Default speaker label for the AI assistant."
   }
 }

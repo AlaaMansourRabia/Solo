@@ -17,6 +17,29 @@
     ]
   },
   {
+    "page": "Agent",
+    "displayName": "Agent",
+    "displayNameAr": "الوكيل",
+    "group": "Components",
+    "package": "@solo/core",
+    "description": "Components and hooks for AI agents that act on a person's behalf: what the agent is doing (AgentStatus), what it plans to do (AgentPlan), permission before it acts (AgentApproval), what it did (AgentRunTimeline), restore points (AgentCheckpoint), handing over to a person (AgentHandoff), how sure it is (Confidence), and voice conversation (VoiceSession, LiveCaptions). useAgentRun and useVoiceSession wire them to a real or scripted agent.",
+    "descriptionAr": "مكوّنات وخطّافات لوكلاء الذكاء الاصطناعي الذين يتصرفون نيابةً عن الشخص: ما يفعله الوكيل (AgentStatus)، وما يخطط لفعله (AgentPlan)، والإذن قبل أن يتصرف (AgentApproval)، وما فعله (AgentRunTimeline)، ونقاط الاستعادة (AgentCheckpoint)، والتحويل إلى شخص (AgentHandoff)، ومدى ثقته (Confidence)، والمحادثة الصوتية (VoiceSession وLiveCaptions). يربط useAgentRun وuseVoiceSession هذه المكوّنات بوكيل حقيقي أو بسيناريو مكتوب.",
+    "members": [
+      "AgentStatus",
+      "AgentPlan",
+      "AgentPlanStep",
+      "AgentApproval",
+      "AgentRunTimeline",
+      "AgentCheckpoint",
+      "AgentHandoff",
+      "Confidence",
+      "VoiceSession",
+      "LiveCaptions",
+      "useAgentRun",
+      "useVoiceSession"
+    ]
+  },
+  {
     "page": "AppShell",
     "displayName": "App Shell",
     "displayNameAr": "هيكل التطبيق",

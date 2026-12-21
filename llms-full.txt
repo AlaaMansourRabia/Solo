@@ -422,6 +422,269 @@ Don't:
 - Set size on individual child buttons; set it once on the toolbar and it cascades automatically.
 - Use Toolbar for app-wide navigation like main menu links or sign out; use TopNav or LayoutHeader for that.
 
+## Agent
+
+### Agent
+
+Import: `import {Agent} from '@solo/core';`
+
+Components for AI agents that act on a person's behalf, not only chat. They answer the questions people have about an agent: what is it doing (AgentStatus), what will it do (AgentPlan), may it do this (AgentApproval), what did it do (AgentRunTimeline), can I go back (AgentCheckpoint), who takes over (AgentHandoff), how sure is it (Confidence), and how do I talk to it (VoiceSession, LiveCaptions). useAgentRun and useVoiceSession connect them to a real or scripted agent.
+
+Do:
+- Ask for approval before anything that spends money, sends messages, deletes data or is hard to undo; show what will happen in the approval itself.
+- Show the plan before a long task starts and let people edit it; show progress against the same plan while it runs.
+- Offer a checkpoint before risky steps so people can go back without starting over.
+- Say how sure the agent is when an answer drives a decision, and explain why when confidence is low.
+
+Don't:
+- Hide what a background agent did; keep a run timeline people can open later.
+- Ask for approval for every small step; approval fatigue makes people allow everything.
+
+#### AgentApproval
+
+Import: `import {AgentApproval} from '@solo/core';` · Part of Agent
+
+A card where an AI agent asks a person for permission before an action with consequences: what it will do, the facts needed to decide, how risky it is, and Allow / Deny. Once decided it collapses to a one-line record of the outcome.
+
+Do:
+- Put the action and its key number in the title, and the cost, recipient or account in details.
+- Name the Allow button after the action ("Book seats") when the title alone could be misread.
+- Keep the resolved card in the transcript or timeline as a record of who allowed what.
+- Offer Always allow only for actions that are easy to undo.
+
+Don't:
+- Ask for every small, reversible step; people learn to click Allow without reading.
+- Use it to confirm a destructive action the person started themselves; use AlertDialog.
+
+Props:
+  - `title: ReactNode` — The action in plain words, with its key numbers ("Book 2 seats for SAR 640").
+  - `description?: ReactNode` — Why the agent wants to do it, or what happens next.
+  - `details?: AgentApprovalDetail[]` — The facts a person needs to decide, as {label, value} pairs.
+  - `risk?: 'low' | 'medium' | 'high'` — How hard the action is to undo.
+  - `agentName?: ReactNode` — Which agent is asking, when several may ask.
+  - `onAllow?: (options: {always: boolean}) => void` — Called when the person allows the action; always is the "Always allow" choice.
+  - `onDeny?: () => void` — Called when the person denies the action.
+  - `onEdit?: () => void` — Shows an Edit button that lets the person change the action first.
+  - `canAlwaysAllow?: boolean`, default false — Shows an "Always allow this action" checkbox.
+  - `expiresAt?: number` — When the request lapses, in epoch milliseconds.
+  - `onExpire?: () => void` — Called once when the countdown reaches zero.
+  - `status?: 'pending' | 'allowed' | 'denied' | 'expired'`, default 'pending' — The outcome.
+  - `allowLabel?: string` — Replaces the "Allow" text, e.g.
+  - `denyLabel?: string` — Replaces the "Deny" text, e.g.
+
+#### AgentCheckpoint
+
+Import: `import {AgentCheckpoint} from '@solo/core';` · Part of Agent
+
+A restore point inside a chat transcript or an agent run. Place it before an agent does something with side effects (bookings, edits, messages) so the person can return the conversation and the work to that moment.
+
+Do:
+- Describe the moment in words ("Before booking seats"), not an ID.
+- Create checkpoints automatically before risky steps, so people never have to remember to.
+- After restoring, keep the later messages visible but clearly marked as undone.
+
+Don't:
+- Use it as a date separator; use ChatSystemMessage with variant="divider".
+- Offer Restore when the action cannot actually be undone, such as a sent payment.
+
+Props:
+  - `label?: ReactNode` — Name of the restore point.
+  - `description?: ReactNode` — What the point captures, e.g.
+  - `time?: ReactNode` — When the checkpoint was made, already formatted.
+  - `onRestore?: () => void` — Restores the conversation and the work to this point.
+  - `isRestored?: boolean`, default false — Marks this as the checkpoint the person returned to; replaces the button with a confirmation.
+
+#### AgentHandoff
+
+Import: `import {AgentHandoff} from '@solo/core';` · Part of Agent
+
+A card that shows an agent handing a task to a person or to another agent: who is involved, how far the handoff has got, why it happened and the summary the receiver gets. Use it when an agent reaches the edge of what it may or can do.
+
+Do:
+- Always pass a summary, so the receiver can continue without the person repeating themselves.
+- Say why in the reason ("Refunds above 500 SAR need a person"), so the handoff does not feel like a failure.
+- Offer a way back to the agent in actions while the person waits.
+
+Don't:
+- Use it for an approval the agent can continue after; use AgentApproval.
+- Hide that the receiver is another agent; set kind="agent".
+
+Props:
+  - `to: {name: string; role?: string; avatarSrc?: string}` — Who takes over the task.
+  - `from?: {name: string; role?: string; avatarSrc?: string}` — The agent handing the task over.
+  - `kind?: 'person' | 'agent'`, default 'person' — Whether the receiver is a person or another agent; changes the heading and avatar shape.
+  - `status?: 'requested' | 'connecting' | 'connected' | 'declined'`, default 'requested' — How far the handoff has got.
+  - `reason?: ReactNode` — Why the agent is handing over.
+  - `summary?: ReactNode` — The summary the receiver gets, so nobody has to repeat themselves.
+  - `onCancel?: () => void` — Cancels the handoff.
+  - `actions?: ReactNode` — Extra actions at the end of the footer.
+
+#### AgentPlan
+
+Import: `import {AgentPlan} from '@solo/core';` · Part of Agent
+
+The steps an AI agent intends to take, each marked pending, running, waiting for a person, done, skipped or failed, with overall progress. Show it before a multi-step task so people can review and edit it, and while it runs so they can see where the agent is.
+
+Do:
+- Show the plan before the run and make it editable, so people can drop or reorder steps before anything happens.
+- Put an AgentApproval in the detail of a waiting step, so the question sits where the work stopped.
+- Keep failed and skipped steps visible; they explain the outcome.
+
+Don't:
+- Use it for a history of what a background agent already did; use AgentRunTimeline.
+- Use it for a form wizard a person fills in; use Stepper.
+- Show a one-step task as a plan; use AgentStatus.
+
+Props:
+  - `steps: AgentPlanStepItem[]` — The steps, in order.
+  - `title?: ReactNode` — Heading of the plan.
+  - `isEditable?: boolean`, default false — Lets people reorder and remove steps before the agent runs them; changes go to onStepsChange.
+  - `onStepsChange?: (steps: AgentPlanStepItem[]) => void` — Called with the reordered or shortened list when a person edits the plan.
+  - `actions?: ReactNode` — Footer content, such as a "Run plan" button.
+  - `isCollapsible?: boolean`, default false — Makes the header a disclosure button that shows and hides the steps.
+  - `defaultIsExpanded?: boolean`, default true — Whether a collapsible plan starts expanded.
+
+#### AgentPlanStep
+
+Import: `import {AgentPlanStep} from '@solo/core';` · Part of Agent
+
+One step of an AgentPlan. AgentPlan renders it for every item of steps; render it yourself only to compose a custom plan layout inside an ordered list.
+
+Do:
+- Write titles as actions with their object ("Hold seats B14 and B15"), not tool names.
+- Pass titleText when the title is not plain text, so the edit buttons have clear names.
+
+Don't:
+- Render it outside an ordered list; it is a list item.
+- Use it for a history of a background run; use AgentRunTimeline.
+
+Props:
+  - `index: number` — Zero-based position in the plan; the pending mark shows index + 1.
+  - `title: ReactNode` — What the step does.
+  - `titleText?: string` — Plain-text title for the edit buttons' accessible names when title is not a string.
+  - `description?: ReactNode` — One line of extra context under the title.
+  - `status?: 'pending' | 'running' | 'waiting' | 'done' | 'skipped' | 'failed'`, default 'pending' — Where the step stands.
+  - `detail?: ReactNode` — Content shown under the step, such as an AgentApproval while it waits.
+  - `duration?: ReactNode` — How long the step took, shown on the end side.
+  - `onMoveUp?: () => void` — Moves the step earlier.
+  - `onMoveDown?: () => void` — Moves the step later.
+  - `onRemove?: () => void` — Removes the step from the plan.
+
+#### AgentRunTimeline
+
+Import: `import {AgentRunTimeline} from '@solo/core';` · Part of Agent
+
+The activity history of an agent run, oldest first: messages, tool calls, steps, approvals, checkpoints, handoffs and errors on a vertical rail, each with status, time, actor and an expandable detail. It stands on its own, outside a chat: run detail pages, side panels and activity feeds.
+
+Do:
+- Write titles as outcomes ("Found 3 suppliers under budget"), not function names.
+- Name the actor whenever a person or another agent acted, so the record shows who did what.
+- Put raw output behind detail; keep the rail scannable.
+
+Don't:
+- Use it inside an assistant message for the tools that reply used; use ChatToolCalls.
+- Use it for steps the agent has not taken yet; use AgentPlan.
+
+Props:
+  - `events: AgentRunEvent[]` — The events, oldest first.
+  - `label?: string` — Accessible name of the list.
+  - `emptyState?: ReactNode` — Shown when there are no events.
+  - `isLive?: boolean`, default false — Announces each new event title (when it is a string) to screen readers.
+  - `defaultExpandedKeys?: string[]` — Events whose detail starts expanded.
+
+#### AgentStatus
+
+Import: `import {AgentStatus} from '@solo/core';` · Part of Agent
+
+A compact, labelled status for an AI agent or one run of it. Use it wherever people scan many agents (navigation, tables, tabs, headers) and need to see which ones need them. Every status has its own mark, so it never relies on colour alone.
+
+Do:
+- Use waiting whenever the agent is blocked on a person; it is the status people look for first.
+- Replace the default label with a specific phrase when you know what the agent is doing ("Comparing 3 seats").
+- Turn on isLive for the status of the run in focus, so screen reader users hear when it finishes or needs them.
+
+Don't:
+- Use it for system health or presence; use StatusDot or Badge.
+- Show per-step progress with it; AgentPlan already marks each step.
+
+Props:
+  - `status: 'idle' | 'thinking' | 'working' | 'waiting' | 'paused' | 'done' | 'error'` — What the agent is doing.
+  - `label?: ReactNode` — Visible text.
+  - `isLabelHidden?: boolean`, default false — Shows only the mark.
+  - `size?: 'sm' | 'md'`, default 'md' — Text size.
+  - `isLive?: boolean`, default false — Announces changes through a polite live region.
+
+#### Confidence
+
+Import: `import {Confidence} from '@solo/core';` · Part of Agent
+
+Shows how sure an AI is about an answer, a match or an extracted value: high, medium or low, optionally with the score and the reason behind it. Use it next to AI output a person might act on, so they know when to double-check.
+
+Do:
+- Pair low confidence with a reason and a way to verify or correct the result.
+- Explain the reason in plain words ("Only one blurry photo of the tyre"), not model internals.
+- Use the badge variant in dense lists and cards; use the meter inline in text.
+
+Don't:
+- Show it on every message; reserve it for results where certainty varies and matters.
+- Show a percentage the model cannot calibrate; the level alone is more honest.
+- Use it for progress; use ProgressBar or AgentPlan.
+
+Props:
+  - `level: 'high' | 'medium' | 'low'` — How sure the AI is.
+  - `value?: number` — The score between 0 and 1, shown as a percentage.
+  - `label?: ReactNode` — Visible text.
+  - `reason?: ReactNode` — Why the AI is this sure.
+  - `variant?: 'meter' | 'badge'`, default 'meter' — meter: bars and text inline.
+
+#### LiveCaptions
+
+Import: `import {LiveCaptions} from '@solo/core';` · Part of Agent
+
+Live captions of a voice conversation: the latest few lines with who said each, updating in place while speech is recognised. Lines take dir="auto" and their lang, so Arabic, English and lines that mix both read in the right direction. It is a polite log region, so screen readers hear new lines.
+
+Do:
+- Place it under or beside VoiceSession so people can check what the assistant heard.
+- Keep a segment key while it is interim so the line updates instead of repeating.
+- Set lang on each segment when you know it; it picks the right font and pronunciation for assistive technology.
+
+Don't:
+- Use it for typed chat; use ChatMessageList.
+- Show the whole history here; keep a few lines and put the full transcript in a chat or log.
+
+Props:
+  - `segments: LiveCaptionSegment[]` — Transcript lines, oldest first.
+  - `maxSegments?: number`, default 3 — How many of the latest lines to show; older lines fade.
+  - `label?: string` — Accessible name of the region.
+  - `userLabel?: ReactNode` — Speaker name for the person.
+  - `assistantLabel?: ReactNode` — Speaker name for the assistant.
+  - `size?: 'md' | 'lg'`, default 'md' — md for panels, lg for a full-screen voice view.
+
+#### VoiceSession
+
+Import: `import {VoiceSession} from '@solo/core';` · Part of Agent
+
+The visual of a voice conversation with an assistant. One orb shows whether it is listening, thinking or speaking, follows the live audio level, and announces each change. Every state has its own shape, so it never relies on colour alone; with reduced motion the shapes stay and the movement stops. Drive it with useVoiceSession, and pair it with LiveCaptions so people can read what was heard.
+
+Do:
+- Show exactly one VoiceSession while voice is on, in the same place, so people always know whether the microphone is open.
+- Pair it with LiveCaptions; captions confirm what was heard and are the text alternative to the audio.
+- Let people interrupt: when they talk over the assistant, show interrupted briefly and go back to listening.
+- Offer mute and end in actions, and a way to switch to typing.
+
+Don't:
+- Use it as a dictation button inside a text field; use ChatDictationButton.
+- Hide the state text without another visible cue; the orb alone is easy to misread.
+
+Props:
+  - `state: 'idle' | 'listening' | 'thinking' | 'speaking' | 'interrupted' | 'muted' | 'error'` — Where the conversation is.
+  - `level?: number`, default 0 — Live audio level from 0 to 1 (the microphone while listening, the assistant while speaking).
+  - `size?: 'sm' | 'md' | 'lg'`, default 'md' — sm (32px) sits inline in a composer, md (96px) in a panel, lg (160px) is the hero of a full-screen voice view.
+  - `label?: ReactNode` — Visible state text.
+  - `isLabelHidden?: boolean`, default false — Hides the state text visually; it is still announced.
+  - `onPress?: () => void` — Makes the orb a button that starts the session (idle, muted, error) or stops it.
+  - `actions?: ReactNode` — Controls under the text: mute, end, switch to typing.
+
 ## Chat
 
 ### Chat
@@ -4205,6 +4468,15 @@ Props:
 
 ## Hooks
 
+### useAgentRun
+
+Import: `import {useAgentRun} from '@solo/core';`
+
+A state container for one agent run: the plan, the activity, the overall status, the approval the agent is waiting on and checkpoints to restore. Call its setters from a real agent loop (or a script, for prototypes) and pass its values to AgentPlan, AgentRunTimeline, AgentApproval and AgentStatus.
+
+Parameters:
+  - `options: UseAgentRunOptions` — {initialSteps?, initialEvents?}: the plan and activity to start from (and to return to on reset).
+
 ### useAnnounce
 
 Import: `import {useAnnounce} from '@solo/core';`
@@ -4769,4 +5041,15 @@ Parameters:
   - `options.getCurrentIndex: () => number` — The index to search from, usually the focused item, so repeated presses of one letter cycle through matches. A negative value means nothing is current.
   - `options.resetMs: number` — Milliseconds of inactivity after which the typed buffer resets.
   - `options.isDisabled: (index: number) => boolean` — Whether an index should be skipped, e.g. disabled items.
+
+### useVoiceSession
+
+Import: `import {useVoiceSession} from '@solo/core';`
+
+Runs a voice conversation and returns the state, level and captions to render with VoiceSession and LiveCaptions. Audio comes from an adapter, so the same UI works with a browser speech API, a realtime voice model, or createScriptedVoiceAdapter(script, options): a written conversation played with timers (user words stream in, the assistant thinks, then speaks with a moving level; interrupt and mute work). Calls from a stopped session are ignored, and the level is throttled to animation frames.
+
+Parameters:
+  - `adapter: VoiceSessionAdapter` — Connects the hook to a speech stack: start(handlers), stop(), and optional interrupt() and setMuted(muted). Use createScriptedVoiceAdapter(script) to prototype without audio or API keys.
+  - `onSegment: (segment: LiveCaptionSegment) => void` — Called for every caption line the adapter reports, e.g. to send final user lines to your agent.
+  - `onStateChange: (state: VoiceSessionState) => void` — Called when the session state changes.
 

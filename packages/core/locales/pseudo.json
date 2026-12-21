@@ -1037,6 +1037,9 @@
   "@solo.tokenizer.tokenRemoved": {
     "defaultMessage": "⟦Řéɱóṽéð {label}⟧"
   },
+  "@solo.tokenizer.createOption": {
+    "defaultMessage": "⟦Çřéàţé \"{label}\"⟧"
+  },
   "@solo.lightbox.imagePosition": {
     "defaultMessage": "⟦Íɱàĝé {index, number} óƒ {total, number}⟧"
   },
@@ -1129,5 +1132,191 @@
   },
   "@solo.transferListSelector.triggerLabel": {
     "defaultMessage": "⟦{count, number} šéłéçţéð⟧"
+  },
+  "@solo.agentStatus.idle": {
+    "defaultMessage": "⟦Íðłé⟧"
+  },
+  "@solo.agentStatus.thinking": {
+    "defaultMessage": "⟦Ţĥíñķíñĝ⟧"
+  },
+  "@solo.agentStatus.working": {
+    "defaultMessage": "⟦Ŵóřķíñĝ⟧"
+  },
+  "@solo.agentStatus.waiting": {
+    "defaultMessage": "⟦Ñééðš ýóú⟧"
+  },
+  "@solo.agentStatus.paused": {
+    "defaultMessage": "⟦Þàúšéð⟧"
+  },
+  "@solo.agentStatus.done": {
+    "defaultMessage": "⟦Ðóñé⟧"
+  },
+  "@solo.agentStatus.error": {
+    "defaultMessage": "⟦Ƒàíłéð⟧"
+  },
+  "@solo.confidence.high": {
+    "defaultMessage": "⟦Ĥíĝĥ çóñƒíðéñçé⟧"
+  },
+  "@solo.confidence.medium": {
+    "defaultMessage": "⟦Ṁéðíúɱ çóñƒíðéñçé⟧"
+  },
+  "@solo.confidence.low": {
+    "defaultMessage": "⟦Łóŵ çóñƒíðéñçé⟧"
+  },
+  "@solo.confidence.value": {
+    "defaultMessage": "⟦{value, number, percent}⟧"
+  },
+  "@solo.confidence.why": {
+    "defaultMessage": "⟦Ŵĥý?⟧"
+  },
+  "@solo.agentPlan.title": {
+    "defaultMessage": "⟦Þłàñ⟧"
+  },
+  "@solo.agentPlan.progress": {
+    "defaultMessage": "⟦{done, number} óƒ {total, number} šţéþš ðóñé⟧"
+  },
+  "@solo.agentPlan.step.pending": {
+    "defaultMessage": "⟦Ñóţ šţàřţéð⟧"
+  },
+  "@solo.agentPlan.step.running": {
+    "defaultMessage": "⟦Íñ þřóĝřéšš⟧"
+  },
+  "@solo.agentPlan.step.waiting": {
+    "defaultMessage": "⟦Ŵàíţíñĝ ƒóř ýóú⟧"
+  },
+  "@solo.agentPlan.step.done": {
+    "defaultMessage": "⟦Ðóñé⟧"
+  },
+  "@solo.agentPlan.step.skipped": {
+    "defaultMessage": "⟦Šķíþþéð⟧"
+  },
+  "@solo.agentPlan.step.failed": {
+    "defaultMessage": "⟦Ƒàíłéð⟧"
+  },
+  "@solo.agentPlan.removeStep": {
+    "defaultMessage": "⟦Řéɱóṽé šţéþ: {title}⟧"
+  },
+  "@solo.agentPlan.moveUp": {
+    "defaultMessage": "⟦Ṁóṽé úþ: {title}⟧"
+  },
+  "@solo.agentPlan.moveDown": {
+    "defaultMessage": "⟦Ṁóṽé ðóŵñ: {title}⟧"
+  },
+  "@solo.agentApproval.eyebrow": {
+    "defaultMessage": "⟦Àþþřóṽàł ñééðéð⟧"
+  },
+  "@solo.agentApproval.allow": {
+    "defaultMessage": "⟦Àłłóŵ⟧"
+  },
+  "@solo.agentApproval.deny": {
+    "defaultMessage": "⟦Ðéñý⟧"
+  },
+  "@solo.agentApproval.edit": {
+    "defaultMessage": "⟦Éðíţ⟧"
+  },
+  "@solo.agentApproval.alwaysAllow": {
+    "defaultMessage": "⟦Àłŵàýš àłłóŵ ţĥíš àçţíóñ⟧"
+  },
+  "@solo.agentApproval.risk.low": {
+    "defaultMessage": "⟦Łóŵ říšķ⟧"
+  },
+  "@solo.agentApproval.risk.medium": {
+    "defaultMessage": "⟦Ṁéðíúɱ říšķ⟧"
+  },
+  "@solo.agentApproval.risk.high": {
+    "defaultMessage": "⟦Ĥíĝĥ říšķ⟧"
+  },
+  "@solo.agentApproval.allowed": {
+    "defaultMessage": "⟦Àłłóŵéð⟧"
+  },
+  "@solo.agentApproval.denied": {
+    "defaultMessage": "⟦Ðéñíéð⟧"
+  },
+  "@solo.agentApproval.expired": {
+    "defaultMessage": "⟦Éẋþířéð, ñóţĥíñĝ ŵàš ðóñé⟧"
+  },
+  "@solo.agentApproval.expiresIn": {
+    "defaultMessage": "⟦Éẋþířéš íñ⟧"
+  },
+  "@solo.agentRunTimeline.label": {
+    "defaultMessage": "⟦Řúñ àçţíṽíţý⟧"
+  },
+  "@solo.agentRunTimeline.empty": {
+    "defaultMessage": "⟦Ñó àçţíṽíţý ýéţ⟧"
+  },
+  "@solo.agentRunTimeline.showDetails": {
+    "defaultMessage": "⟦Šĥóŵ ðéţàíłš⟧"
+  },
+  "@solo.agentRunTimeline.hideDetails": {
+    "defaultMessage": "⟦Ĥíðé ðéţàíłš⟧"
+  },
+  "@solo.agentCheckpoint.label": {
+    "defaultMessage": "⟦Çĥéçķþóíñţ⟧"
+  },
+  "@solo.agentCheckpoint.restore": {
+    "defaultMessage": "⟦Řéšţóřé⟧"
+  },
+  "@solo.agentCheckpoint.restored": {
+    "defaultMessage": "⟦Řéšţóřéð ţó ţĥíš þóíñţ⟧"
+  },
+  "@solo.agentHandoff.toPerson": {
+    "defaultMessage": "⟦Ĥàñðíñĝ óṽéř ţó {name}⟧"
+  },
+  "@solo.agentHandoff.toAgent": {
+    "defaultMessage": "⟦Þàššíñĝ ţó {name}⟧"
+  },
+  "@solo.agentHandoff.status.requested": {
+    "defaultMessage": "⟦Řéɋúéšţéð⟧"
+  },
+  "@solo.agentHandoff.status.connecting": {
+    "defaultMessage": "⟦Çóññéçţíñĝ⟧"
+  },
+  "@solo.agentHandoff.status.connected": {
+    "defaultMessage": "⟦Çóññéçţéð⟧"
+  },
+  "@solo.agentHandoff.status.declined": {
+    "defaultMessage": "⟦Ñóţ àṽàíłàƀłé⟧"
+  },
+  "@solo.agentHandoff.summary": {
+    "defaultMessage": "⟦Ŵĥàţ ţĥéý ŵíłł šéé⟧"
+  },
+  "@solo.agentHandoff.cancel": {
+    "defaultMessage": "⟦Çàñçéł ĥàñðóƒƒ⟧"
+  },
+  "@solo.voiceSession.state.idle": {
+    "defaultMessage": "⟦Řéàðý⟧"
+  },
+  "@solo.voiceSession.state.listening": {
+    "defaultMessage": "⟦Łíšţéñíñĝ⟧"
+  },
+  "@solo.voiceSession.state.thinking": {
+    "defaultMessage": "⟦Ţĥíñķíñĝ⟧"
+  },
+  "@solo.voiceSession.state.speaking": {
+    "defaultMessage": "⟦Šþéàķíñĝ⟧"
+  },
+  "@solo.voiceSession.state.interrupted": {
+    "defaultMessage": "⟦Íñţéřřúþţéð, ĝó àĥéàð⟧"
+  },
+  "@solo.voiceSession.state.muted": {
+    "defaultMessage": "⟦Ṁíçřóþĥóñé óƒƒ⟧"
+  },
+  "@solo.voiceSession.state.error": {
+    "defaultMessage": "⟦Ṁíçřóþĥóñé úñàṽàíłàƀłé⟧"
+  },
+  "@solo.voiceSession.start": {
+    "defaultMessage": "⟦Šţàřţ ţàłķíñĝ⟧"
+  },
+  "@solo.voiceSession.stop": {
+    "defaultMessage": "⟦Šţóþ ţàłķíñĝ⟧"
+  },
+  "@solo.liveCaptions.label": {
+    "defaultMessage": "⟦Łíṽé çàþţíóñš⟧"
+  },
+  "@solo.liveCaptions.you": {
+    "defaultMessage": "⟦Ýóú⟧"
+  },
+  "@solo.liveCaptions.assistant": {
+    "defaultMessage": "⟦Àššíšţàñţ⟧"
   }
 }

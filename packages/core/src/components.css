@@ -23,6 +23,9 @@
 /* Component stylesheets (keyframes and the rare rule Tailwind cannot express).
  * Managed by scripts/sync-css-imports.mjs — do not edit by hand. */
 /* @css-imports:start */
+@import "./Agent/Agent.css";
+@import "./Agent/LiveCaptions.css";
+@import "./Agent/VoiceSession.css";
 @import "./Button/Button.css";
 @import "./Chat/Chat.css";
 @import "./CodeBlock/CodeBlock.css";
